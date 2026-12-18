@@ -235,7 +235,7 @@ API documentation: <https://app.empowsec.com/docs>. OpenAPI description:
 
 ## Development
 
-Node.js 20.15 or newer.
+Node.js 22 or newer (n8n's build tools no longer support Node.js 20).
 
 ```bash
 cd n8n
