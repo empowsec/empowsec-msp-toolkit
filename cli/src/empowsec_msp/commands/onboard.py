@@ -32,7 +32,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from empowsec import NOT_GIVEN, APIError, AuthenticationError, InvitationSentError
+from empowsec import NOT_GIVEN, APIError, AuthenticationError, ErrorCode, InvitationSentError
 
 from ..context import SEAT_LIMIT_TYPES, Context, seat_limit_type
 from ..errors import CliError, ConfigError, ExitCode
@@ -384,6 +384,9 @@ def _onboard_admin(
     except AuthenticationError:
         raise
     except APIError as error:
+        if error.code == ErrorCode.ALREADY_MEMBER:  # added meanwhile, or not found by the search
+            add("admin", admin.email, "exists", "already a member; not changed")
+            return False
         add("admin", admin.email, "failed", f"{error.code or error.status_code} {error.message}")
         return True
     detail = f"user ID {user['id']}"

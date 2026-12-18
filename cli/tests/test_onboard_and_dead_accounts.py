@@ -241,6 +241,17 @@ def test_onboard_admin_refusal_is_partial(run: Run, api: SpecMock) -> None:
     assert table(result)[1]["detail"] == "SSO_DOMAIN_CLAIMED The e-mail domain is in use."
 
 
+def test_onboard_admin_already_member_is_not_a_failure(run: Run, api: SpecMock) -> None:
+    api.respond("partnerListCompanies", EMPTY_PAGE)
+    api.respond("partnerCreateCompany", NEW_COMPANY)
+    api.error("partnerCreateUser", 422, "ALREADY_MEMBER", "The email has already been taken.")
+
+    result = run(*FLAGS, "-o", "csv")
+
+    assert result.exit_code == ExitCode.OK
+    assert [(row["step"], row["result"]) for row in table(result)] == [("company", "created"), ("admin", "exists")]
+
+
 @pytest.mark.parametrize(
     ("content", "message"),
     [
