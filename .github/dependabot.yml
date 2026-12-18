@@ -9,6 +9,12 @@ updates:
     directory: /n8n
     schedule:
       interval: weekly
+    ignore:
+      # @types/node follows the oldest supported Node.js (engines); TypeScript majors are evaluated by hand.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
     groups:
       n8n-tooling:
