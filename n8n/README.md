@@ -32,7 +32,7 @@ and confirm. Follow the n8n guide
 [Install community nodes](https://docs.n8n.io/integrations/community-nodes/installation/) for queue
 mode or Docker setups.
 
-Until the package is on npm, build it from this repository and load it as a custom node:
+To build it from this repository instead and load it as a custom node:
 
 ```bash
 git clone https://github.com/empowsec/empowsec-msp-toolkit.git
