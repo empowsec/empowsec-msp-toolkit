@@ -17,17 +17,13 @@ Both parts call only operations of the published
 
 ## Install
 
-**CLI.** Until the packages are on PyPI, install from GitHub with [pipx](https://pipx.pypa.io/)
-1.5 or newer:
+**CLI.** Install it from PyPI with [pipx](https://pipx.pypa.io/):
 
 ```bash
-pipx install \
-  --preinstall "git+https://github.com/empowsec/empowsec-python@v0.1.0" \
-  "git+https://github.com/empowsec/empowsec-msp-toolkit@cli-v0.1.0#subdirectory=cli"
+pipx install empowsec-msp
 ```
 
-Once published: `pipx install empowsec-msp`. Details and other ways:
-[cli/README.md](cli/README.md#install).
+Details and other ways: [cli/README.md](cli/README.md#install).
 
 **n8n node.** In self-hosted n8n: **Settings > Community Nodes > Install** and enter
 `n8n-nodes-empowsec` (once it is on npm). Until then, build it from this repository:

@@ -42,22 +42,11 @@ Python 3.10 or newer. [pipx](https://pipx.pypa.io/) installs the tool in its own
 pipx install empowsec-msp
 ```
 
-Until the packages are on PyPI, install from GitHub (the client library first, then the tool):
-
-```bash
-pipx install \
-  --preinstall "git+https://github.com/empowsec/empowsec-python@v0.1.0" \
-  "git+https://github.com/empowsec/empowsec-msp-toolkit@cli-v0.1.0#subdirectory=cli"
-```
-
-(`--preinstall` needs pipx 1.5 or newer.)
-
 or in a virtual environment:
 
 ```bash
 python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install "empowsec @ git+https://github.com/empowsec/empowsec-python@v0.1.0"
-pip install "empowsec-msp @ git+https://github.com/empowsec/empowsec-msp-toolkit@cli-v0.1.0#subdirectory=cli"
+pip install empowsec-msp
 ```
 
 Optional OS keyring support (Windows Credential Manager, macOS Keychain, Secret Service):
@@ -372,8 +361,7 @@ API documentation: <https://app.empowsec.com/docs>. OpenAPI description:
 ```bash
 cd cli
 python -m venv .venv && . .venv/bin/activate
-pip install "empowsec @ git+https://github.com/empowsec/empowsec-python@v0.1.0"   # or: pip install -e ../../empowsec-python
-pip install -e . --group dev                                                    # pip 25.1+
+pip install -e . --group dev        # pip 25.1+
 pytest --cov        # offline: a mock built from ../spec/empowsec-api.yaml answers every request
 ruff check . && ruff format --check .
 mypy

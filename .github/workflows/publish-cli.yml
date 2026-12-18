@@ -10,9 +10,6 @@ on:
 permissions:
   contents: read
 
-env:
-  EMPOWSEC_CLIENT: "empowsec @ git+https://github.com/empowsec/empowsec-python@v0.1.0"
-
 jobs:
   build:
     name: Test and build
@@ -32,7 +29,6 @@ jobs:
       - name: Test
         run: |
           python -m pip install --upgrade pip
-          pip install "$EMPOWSEC_CLIENT"
           pip install -e . --group test
           pytest
       - name: Build
