@@ -126,10 +126,41 @@ export const companyOperations: INodeProperties[] = [
 				action: 'Get evidence exports',
 			},
 			{
+				name: 'Get SIEM Connector',
+				value: 'getSiemConnector',
+				description: 'Get one SIEM connector with its status, backlog and last test',
+				action: 'Get a SIEM connector',
+			},
+			{
 				name: 'Get SIEM Connector Health',
 				value: 'getSiemHealth',
 				description: 'Delivery health of your SIEM connectors',
 				action: 'Get SIEM connector health',
+			},
+			{
+				name: 'Get SIEM Connectors',
+				value: 'getSiemConnectors',
+				description: 'List your SIEM connectors (secrets are never returned)',
+				action: 'Get SIEM connectors',
+			},
+			{
+				name: 'Pause SIEM Connector',
+				value: 'pauseSiemConnector',
+				description: 'Stop sending events at once, for example during SIEM maintenance',
+				action: 'Pause a SIEM connector',
+			},
+			{
+				name: 'Resume SIEM Connector',
+				value: 'resumeSiemConnector',
+				description: 'Start sending again, beginning with the events that waited',
+				action: 'Resume a SIEM connector',
+			},
+			{
+				name: 'Test SIEM Connector',
+				value: 'testSiemConnector',
+				description:
+					"Send one test event and return the endpoint's answer (ok, status, error_code)",
+				action: 'Test a SIEM connector',
 			},
 		],
 		default: 'getEvidence',
@@ -359,6 +390,13 @@ export const companyFields: INodeProperties[] = [
 	},
 
 	// Governance ------------------------------------------------------------------------------------
+	idField(
+		'SIEM Connector ID',
+		'connectorId',
+		'governance',
+		['getSiemConnector', 'pauseSiemConnector', 'resumeSiemConnector', 'testSiemConnector'],
+		'ID of the SIEM connector (from Get SIEM Connectors)',
+	),
 	{
 		displayName: 'Limit',
 		name: 'limit',
@@ -416,7 +454,8 @@ export const companyFields: INodeProperties[] = [
 				name: 'to',
 				type: 'dateTime',
 				default: '',
-				description: 'Only events up to this moment (a date alone means 00:00 UTC of that day)',
+				description:
+					'Only events up to this moment (a date alone, YYYY-MM-DD, includes that whole day)',
 			},
 		],
 	},
@@ -456,7 +495,7 @@ export const companyFields: INodeProperties[] = [
 				name: 'to',
 				type: 'dateTime',
 				default: '',
-				description: 'Only evidence up to this day (00:00 UTC)',
+				description: 'Only evidence up to and including this day (UTC)',
 			},
 		],
 	},

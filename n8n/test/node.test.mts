@@ -356,6 +356,83 @@ describe('Company API', () => {
 		expect(items[0].json).toEqual({ id: 16, status: 'ready' });
 	});
 
+	it('pauses a SIEM connector for a maintenance window and resumes it', async () => {
+		const connector = { id: 7, name: 'Splunk production', status: 'paused', enabled: false };
+		const { context, calls } = mockContext({
+			params: [
+				{ api: 'company', resource: 'governance', operation: 'pauseSiemConnector', connectorId: 7 },
+				{
+					api: 'company',
+					resource: 'governance',
+					operation: 'resumeSiemConnector',
+					connectorId: 7,
+				},
+			],
+			credentials: COMPANY_KEY,
+			responses: [{ data: connector }, { data: { ...connector, status: 'active', enabled: true } }],
+		});
+		const [items] = await node.execute.call(context);
+		expect(calls.map((call) => `${call.options.method} ${call.options.url}`)).toEqual([
+			'POST https://app.empowsec.com/api/v1/company/governance/siem-connectors/7/pause',
+			'POST https://app.empowsec.com/api/v1/company/governance/siem-connectors/7/resume',
+		]);
+		expect(calls[0].options.body).toBeUndefined();
+		expect(items.map((item) => item.json.status)).toEqual(['paused', 'active']);
+	});
+
+	it('outputs a failed SIEM connector test as a result, not an error', async () => {
+		const result = {
+			ok: false,
+			status: 403,
+			body: '{"text":"Invalid token","code":4}',
+			error: 'HTTP 403: {"text":"Invalid token","code":4}',
+			error_code: 'HTTP_ERROR',
+			event_id: '01JEXAMPLEULID0000000000000',
+			event_type: 'governance.siem_test',
+			tested_at: '2026-12-18T10:00:00.000000Z',
+		};
+		const { context, calls } = mockContext({
+			params: {
+				api: 'company',
+				resource: 'governance',
+				operation: 'testSiemConnector',
+				connectorId: 7,
+			},
+			credentials: COMPANY_KEY,
+			responses: [{ data: result }],
+		});
+		const [items] = await node.execute.call(context);
+		expect(calls[0].options.url).toBe(
+			'https://app.empowsec.com/api/v1/company/governance/siem-connectors/7/test',
+		);
+		expect(items[0].json).toEqual(result);
+	});
+
+	it('lists SIEM connectors one item each', async () => {
+		const { context, calls } = mockContext({
+			params: { api: 'company', resource: 'governance', operation: 'getSiemConnectors' },
+			credentials: COMPANY_KEY,
+			responses: [{ data: [{ id: 7 }, { id: 8 }] }],
+		});
+		const [items] = await node.execute.call(context);
+		expect(calls[0].options.method).toBe('GET');
+		expect(items.map((item) => item.json.id)).toEqual([7, 8]);
+	});
+
+	it('refuses a missing SIEM connector ID before calling the API', async () => {
+		const { context, calls } = mockContext({
+			params: {
+				api: 'company',
+				resource: 'governance',
+				operation: 'getSiemConnector',
+				connectorId: 0,
+			},
+			credentials: COMPANY_KEY,
+		});
+		await expect(node.execute.call(context)).rejects.toThrow(/connectorId/);
+		expect(calls).toHaveLength(0);
+	});
+
 	it('can leave out the user summaries', async () => {
 		const { context, calls } = mockContext({
 			params: {

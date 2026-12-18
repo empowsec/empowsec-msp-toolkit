@@ -8,7 +8,7 @@ training, phishing simulation and mail security). Use it in n8n workflows to:
   reports across all clients, and work through dead accounts.
 - **Organizations (Company API)**: list, add, change and remove members, read training and phishing
   results per member, read company reports and risk scores, and read mail security governance evidence,
-  evidence exports and SIEM connector health.
+  evidence exports and SIEM connectors (list, get, health, pause, resume, test).
 
 The node calls only operations of the published
 [OpenAPI description](https://app.empowsec.com/docs/api/openapi.yaml) through n8n's own HTTP helpers.
@@ -102,6 +102,8 @@ scopes, either one is enough.
 | Company: Report       | Get Governance Report                                         | `reports:read` or `mail_security.governance:read`      |
 | Company: Governance   | Get Evidence, Get Evidence Exports, Get SIEM Connector Health | `governance:read` or `mail_security.governance:read`   |
 | Company: Governance   | Create Evidence Export                                        | `governance:write` or `mail_security.governance:write` |
+| Company: Governance   | Get SIEM Connector, Get SIEM Connectors                       | `governance.siem:write` or `governance:read`           |
+| Company: Governance   | Pause, Resume, Test SIEM Connector                            | `governance.siem:write`                                |
 
 The full scope list is in the [API documentation](https://app.empowsec.com/docs).
 
@@ -143,24 +145,35 @@ The usage report is a snapshot of now; it has no date range.
 
 ### Company API
 
-| Resource   | Operation                                             | API operation                                                                        |
-| ---------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| User       | Get Many (filter by search, role, department, active) | `GET /api/v1/company/users` (`companyListUsers`)                                     |
-| User       | Get (with or without summaries)                       | `GET /api/v1/company/users/{user}` (`companyGetUser`)                                |
-| User       | Create (optionally with an invitation e-mail)         | `POST /api/v1/company/users` (`companyCreateUser`)                                   |
-| User       | Update (deactivate with Is Active = false)            | `PUT /api/v1/company/users/{user}` (`companyUpdateUser`)                             |
-| User       | Delete                                                | `DELETE /api/v1/company/users/{user}` (`companyRemoveUser`)                          |
-| User       | Get Training                                          | `GET /api/v1/company/users/{user}/training` (`companyGetUserTraining`)               |
-| User       | Get Phishing Results                                  | `GET /api/v1/company/users/{user}/phishing` (`companyGetUserPhishing`)               |
-| Report     | Get Training / Phishing / SMS / Voice Report          | `GET /api/v1/company/reports/training`, `phishing`, `phishing-sms`, `phishing-voice` |
-| Report     | Get Risk Scores                                       | `GET /api/v1/company/reports/risk-scores` (`companyRiskScores`)                      |
-| Report     | Get Governance Report                                 | `GET /api/v1/company/reports/governance` (`companyGovernanceReport`)                 |
-| Governance | Get Evidence (up to 250, newest first)                | `GET /api/v1/company/governance/evidence` (`companyListGovernanceEvidence`)          |
-| Governance | Get Evidence Exports                                  | `GET /api/v1/company/governance/evidence-exports` (`companyListEvidenceExports`)     |
-| Governance | Create Evidence Export                                | `POST /api/v1/company/governance/evidence-exports` (`companyCreateEvidenceExport`)   |
-| Governance | Get SIEM Connector Health                             | `GET /api/v1/company/governance/siem-connectors/health` (`companySiemHealth`)        |
+| Resource   | Operation                                             | API operation                                                                                       |
+| ---------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| User       | Get Many (filter by search, role, department, active) | `GET /api/v1/company/users` (`companyListUsers`)                                                    |
+| User       | Get (with or without summaries)                       | `GET /api/v1/company/users/{user}` (`companyGetUser`)                                               |
+| User       | Create (optionally with an invitation e-mail)         | `POST /api/v1/company/users` (`companyCreateUser`)                                                  |
+| User       | Update (deactivate with Is Active = false)            | `PUT /api/v1/company/users/{user}` (`companyUpdateUser`)                                            |
+| User       | Delete                                                | `DELETE /api/v1/company/users/{user}` (`companyRemoveUser`)                                         |
+| User       | Get Training                                          | `GET /api/v1/company/users/{user}/training` (`companyGetUserTraining`)                              |
+| User       | Get Phishing Results                                  | `GET /api/v1/company/users/{user}/phishing` (`companyGetUserPhishing`)                              |
+| Report     | Get Training / Phishing / SMS / Voice Report          | `GET /api/v1/company/reports/training`, `phishing`, `phishing-sms`, `phishing-voice`                |
+| Report     | Get Risk Scores                                       | `GET /api/v1/company/reports/risk-scores` (`companyRiskScores`)                                     |
+| Report     | Get Governance Report                                 | `GET /api/v1/company/reports/governance` (`companyGovernanceReport`)                                |
+| Governance | Get Evidence (up to 250, newest first)                | `GET /api/v1/company/governance/evidence` (`companyListGovernanceEvidence`)                         |
+| Governance | Get Evidence Exports                                  | `GET /api/v1/company/governance/evidence-exports` (`companyListEvidenceExports`)                    |
+| Governance | Create Evidence Export                                | `POST /api/v1/company/governance/evidence-exports` (`companyCreateEvidenceExport`)                  |
+| Governance | Get SIEM Connector Health                             | `GET /api/v1/company/governance/siem-connectors/health` (`companySiemHealth`)                       |
+| Governance | Get SIEM Connectors                                   | `GET /api/v1/company/governance/siem-connectors` (`companyListSiemConnectors`)                      |
+| Governance | Get SIEM Connector                                    | `GET /api/v1/company/governance/siem-connectors/{connector}` (`companyGetSiemConnector`)            |
+| Governance | Pause SIEM Connector                                  | `POST /api/v1/company/governance/siem-connectors/{connector}/pause` (`companyPauseSiemConnector`)   |
+| Governance | Resume SIEM Connector                                 | `POST /api/v1/company/governance/siem-connectors/{connector}/resume` (`companyResumeSiemConnector`) |
+| Governance | Test SIEM Connector                                   | `POST /api/v1/company/governance/siem-connectors/{connector}/test` (`companyTestSiemConnector`)     |
 
-Not in 0.1.0: bulk user import, compliance packs and control evidence, and the SIEM connector test.
+A SIEM connector test always answers 200: the node outputs the result (`ok`, `status`, `error`,
+`error_code` `NOT_SENT`, `NO_RESPONSE` or `HTTP_ERROR`), so use an IF node on `ok`. Pausing keeps the
+waiting events; they are sent on resume.
+
+Not in 0.1.0: bulk user import, compliance packs and control evidence, creating, changing and deleting
+SIEM connectors (enter connector secrets in the EmpowSec app, not in workflows), SIEM delivery lists and
+retries, and the evidence export file download.
 
 When you create a user whose address already has an EmpowSec account, the API sends an invitation
 instead (422 `INVITATION_SENT`). The node outputs that answer as the result instead of failing.
@@ -184,6 +197,11 @@ e-mail) > EmpowSec: Company API, User, Update (Is Active = false).
 
 **Weekly governance evidence to a ticket or chat.** Schedule Trigger > EmpowSec: Company API,
 Governance, Get SIEM Connector Health > IF `delivery_state` is not `healthy` > Slack or e-mail.
+
+**Pause the SIEM feed during maintenance.** Schedule Trigger (start of the SIEM maintenance window) >
+EmpowSec: Company API, Governance, Pause SIEM Connector; a second Schedule Trigger at the end of the
+window > Resume SIEM Connector > Test SIEM Connector > IF `ok` is false > Slack or e-mail. Events
+recorded during the pause are not sent to the connector; events that were already waiting are.
 
 ## Errors, retries and rate limits
 

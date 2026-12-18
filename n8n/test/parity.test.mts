@@ -10,6 +10,7 @@ const VALUES: IDataObject = {
 	companyId: 101,
 	userId: 7,
 	lifecycleId: 5,
+	connectorId: 7,
 	name: 'Jane Example',
 	contactEmail: 'it@example.com',
 	email: 'jane@example.com',
@@ -89,7 +90,13 @@ const LEFT_OUT: Record<string, string> = {
 	companyBulkCreateUsers: 'n8n creates users item by item',
 	companyListCompliancePacks: 'not in 0.1.0',
 	companyGetControlEvidence: 'not in 0.1.0',
-	companyTestSiemConnector: 'not in 0.1.0',
+	companyCreateSiemConnector: 'connector secrets are entered in the EmpowSec app, not in workflows',
+	companyUpdateSiemConnector: 'connector secrets are entered in the EmpowSec app, not in workflows',
+	companyDeleteSiemConnector: 'not in 0.1.0',
+	companyListSiemDeliveries: 'not in 0.1.0',
+	companyRetrySiemDeliveries: 'not in 0.1.0',
+	companyRetrySiemDelivery: 'not in 0.1.0',
+	companyDownloadEvidenceExport: 'a binary file download; not in 0.1.0',
 };
 
 function pathPattern(path: string): RegExp {

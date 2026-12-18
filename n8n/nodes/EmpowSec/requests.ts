@@ -81,6 +81,11 @@ export const OPERATION_IDS: Record<string, string> = {
 	'company:governance:getExports': 'companyListEvidenceExports',
 	'company:governance:createExport': 'companyCreateEvidenceExport',
 	'company:governance:getSiemHealth': 'companySiemHealth',
+	'company:governance:getSiemConnectors': 'companyListSiemConnectors',
+	'company:governance:getSiemConnector': 'companyGetSiemConnector',
+	'company:governance:pauseSiemConnector': 'companyPauseSiemConnector',
+	'company:governance:resumeSiemConnector': 'companyResumeSiemConnector',
+	'company:governance:testSiemConnector': 'companyTestSiemConnector',
 };
 
 function id(get: ParamGetter, name: string): number {
@@ -377,6 +382,7 @@ function buildCompany(resource: string, operation: string, get: ParamGetter): Re
 	const key = `company:${resource}:${operation}`;
 	const operationId = OPERATION_IDS[key];
 	const userPath = () => `${COMPANY}/users/${id(get, 'userId')}`;
+	const connectorPath = () => `${COMPANY}/governance/siem-connectors/${id(get, 'connectorId')}`;
 	switch (key) {
 		case 'company:user:getAll':
 			return listPlan(
@@ -528,6 +534,21 @@ function buildCompany(resource: string, operation: string, get: ParamGetter): Re
 				path: `${COMPANY}/governance/siem-connectors/health`,
 				output: 'list',
 			};
+		case 'company:governance:getSiemConnectors':
+			return {
+				operationId,
+				method: 'GET',
+				path: `${COMPANY}/governance/siem-connectors`,
+				output: 'list',
+			};
+		case 'company:governance:getSiemConnector':
+			return { operationId, method: 'GET', path: connectorPath(), output: 'object' };
+		case 'company:governance:pauseSiemConnector':
+			return { operationId, method: 'POST', path: `${connectorPath()}/pause`, output: 'object' };
+		case 'company:governance:resumeSiemConnector':
+			return { operationId, method: 'POST', path: `${connectorPath()}/resume`, output: 'object' };
+		case 'company:governance:testSiemConnector':
+			return { operationId, method: 'POST', path: `${connectorPath()}/test`, output: 'object' };
 		default:
 			throw new RequestBuildError(`The operation "${operation}" of "${resource}" is not supported`);
 	}
