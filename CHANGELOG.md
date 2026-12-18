@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). The CLI (`empowsec-msp`) and the n8n node
 (`n8n-nodes-empowsec`) are versioned separately; both start at 0.1.0.
 
+## [n8n 0.1.1] - 2026-12-18
+
+### Changed
+
+- `n8n-nodes-empowsec`: the README installs the node from npm, and releases are now published from
+  GitHub Actions through npm trusted publishing (no stored npm token), still with provenance. No
+  changes to the node itself. The CLI stays at 0.1.0.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added
@@ -28,4 +36,5 @@ All notable changes to this project are documented here. The format follows
 - `spec/empowsec-api.yaml` (EmpowSec API description 1.4.0) with `scripts/update_spec.py`, and
   parity tests in both parts.
 
+[n8n 0.1.1]: https://github.com/empowsec/empowsec-msp-toolkit/releases/tag/n8n-v0.1.1
 [0.1.0]: https://github.com/empowsec/empowsec-msp-toolkit/releases/tag/cli-v0.1.0
