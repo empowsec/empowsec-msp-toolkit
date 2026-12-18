@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /cli
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /n8n
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      n8n-tooling:
+        patterns: ["@n8n/*", "n8n-workflow", "eslint", "typescript", "prettier"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

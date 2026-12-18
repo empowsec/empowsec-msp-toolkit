@@ -1,0 +1,72 @@
+{
+	"name": "n8n-nodes-empowsec",
+	"version": "0.1.0",
+	"description": "n8n community node for the EmpowSec Partner API and Company API: client companies, seats, users, training and phishing reports, dead accounts and governance evidence.",
+	"license": "MIT",
+	"homepage": "https://github.com/empowsec/empowsec-msp-toolkit/tree/main/n8n#readme",
+	"bugs": {
+		"url": "https://github.com/empowsec/empowsec-msp-toolkit/issues",
+		"email": "support@empowsec.com"
+	},
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"empowsec",
+		"security awareness",
+		"phishing simulation",
+		"msp"
+	],
+	"author": {
+		"name": "EmpowSec Corporation",
+		"email": "support@empowsec.com",
+		"url": "https://empowsec.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/empowsec/empowsec-msp-toolkit.git",
+		"directory": "n8n"
+	},
+	"engines": {
+		"node": ">=20.15"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"typecheck": "tsc --noEmit -p tsconfig.test.json",
+		"test": "vitest run",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/EmpowSecApi.credentials.js",
+			"dist/credentials/EmpowSecOAuth2Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/EmpowSec/EmpowSec.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.6.5",
+		"@types/node": "22.20.8",
+		"eslint": "9.32.0",
+		"n8n-workflow": "3.6.2",
+		"prettier": "3.6.2",
+		"typescript": "5.9.2",
+		"vitest": "3.2.4",
+		"yaml": "2.8.1"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

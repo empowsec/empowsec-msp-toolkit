@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/). The CLI (`empowsec-msp`) and the n8n node
+(`n8n-nodes-empowsec`) are versioned separately; both start at 0.1.0.
+
+## [0.1.0] - 2026-12-18
+
+### Added
+
+- `empowsec-msp` CLI for the EmpowSec Partner API (Python 3.10+, built on the `empowsec` client):
+  - `companies list/show/create/update/suspend/unsuspend`, with companies given by ID or name;
+  - `onboard`: company, seat allocation and first admins from flags or a YAML file, idempotent, with
+    `--dry-run`;
+  - `seats show/set/sync` and `seats reconcile --from psa.csv` with `--apply` and `--fail-on-diff`;
+  - `usage export --month YYYY-MM` as CSV or JSON, with PSA product codes, quantity rules and an
+    optional active-user count from a mapping file;
+  - `reports training/phishing/sms/voice` per company;
+  - `dead-accounts list/show/reactivate/dismiss/remove` (`remove` needs `--confirm`);
+  - table, JSON and CSV output; profiles in a configuration file without secrets; keys from
+    environment variables or the OS keyring; documented exit codes.
+- `n8n-nodes-empowsec` community node for n8n: Partner API (companies, seats, users, reports, dead
+  accounts) and Company API (users, reports, governance evidence, evidence exports, SIEM connector
+  health), API key and OAuth2 client credentials, Return All pagination, retries on 429.
+- PSA guides for ConnectWise PSA, Autotask and HaloPSA (CSV export and import; no PSA API calls).
+- `spec/empowsec-api.yaml` with `scripts/update_spec.py`, and parity tests in both parts.
+
+[0.1.0]: https://github.com/empowsec/empowsec-msp-toolkit/releases/tag/cli-v0.1.0

@@ -1,0 +1,24 @@
+# Clients for: empowsec-msp onboard --file clients.yaml --dry-run
+# Never put passwords in this file: new admins get the password from --admin-password-env,
+# or a random one they replace with "Forgot password" (or single sign-on).
+clients:
+  - name: Acme Example Ltd
+    contact_email: it@acme.example.com
+    seat_limit_type: hard        # hard | soft | unlimited
+    seats: 50
+    industry: Manufacturing
+    website: https://acme.example.com
+    admins:
+      - name: Jane Example
+        email: jane.example@acme.example.com
+        job_title: IT Manager
+      - name: John Example
+        email: john.example@acme.example.com
+
+  - name: Globex Example GmbH
+    contact_email: it@globex.example.com
+    seat_limit_type: soft        # users beyond the limit are allowed and counted as overage
+    seats: 20
+    admins:
+      - name: Joan Example
+        email: joan.example@globex.example.com

@@ -1,0 +1,34 @@
+# Python
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+cli/dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Node
+node_modules/
+n8n/dist/
+*.tgz
+*.tsbuildinfo
+npm-debug.log*
+
+# Local environment and secrets
+.env
+.env.*
+*.local.json
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

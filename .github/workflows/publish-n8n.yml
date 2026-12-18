@@ -1,0 +1,55 @@
+name: Publish n8n node to npm
+
+# Runs when an n8n node version tag (n8n-v0.1.0, ...) is pushed. n8n requires community nodes to be
+# published from GitHub Actions with an npm provenance statement; `npm run release` (n8n-node release)
+# lints, builds and publishes with provenance when it runs in GitHub Actions.
+#
+# One-time setup (see CONTRIBUTING.md, "Releasing"):
+#   Preferred: npm Trusted Publishing. On npmjs.com, in the settings of n8n-nodes-empowsec, add a
+#   trusted publisher: GitHub Actions, owner "empowsec", repository "empowsec-msp-toolkit",
+#   workflow "publish-n8n.yml", environment "npm". No secret is stored.
+#   Fallback: a granular npm token with publish access to the package as the secret NPM_TOKEN.
+
+on:
+  push:
+    tags: ["n8n-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/n8n-nodes-empowsec
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: n8n
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org/"
+          cache: npm
+          cache-dependency-path: n8n/package-lock.json
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "n8n-v${version}" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} does not match version ${version}"; exit 1; }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Release
+        run: |
+          if [ -n "${NPM_TOKEN}" ]; then
+            npm config set //registry.npmjs.org/:_authToken "${NPM_TOKEN}"
+          fi
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

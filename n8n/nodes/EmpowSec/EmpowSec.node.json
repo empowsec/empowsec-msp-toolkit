@@ -1,0 +1,19 @@
+{
+	"node": "n8n-nodes-empowsec.empowSec",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Development", "Utility"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/empowsec/empowsec-msp-toolkit/tree/main/n8n#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/empowsec/empowsec-msp-toolkit/tree/main/n8n#readme"
+			}
+		]
+	},
+	"alias": ["security awareness", "phishing", "msp", "seats"]
+}

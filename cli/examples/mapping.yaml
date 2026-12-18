@@ -1,0 +1,17 @@
+# Mapping between EmpowSec companies and your PSA, for:
+#   empowsec-msp usage export --mapping mapping.yaml
+#   empowsec-msp seats reconcile --from psa-seats.csv --mapping mapping.yaml
+# Company IDs: empowsec-msp companies list
+default_product_code: EMPOWSEC-SAT
+quantity: seats_used          # seats_used | seat_limit | max | active_users
+skip_statuses: [suspended]
+companies:
+  101:
+    psa_id: "ACME001"
+    psa_name: "Acme Example Limited"
+    agreement: "Managed Security Agreement"
+  102:
+    psa_id: "GLOBEX-DE"
+    psa_name: "Globex Example GmbH"
+    product_code: EMPOWSEC-SAT-PLUS
+    quantity: max               # soft limit: bill overage too
