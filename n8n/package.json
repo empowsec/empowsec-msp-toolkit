@@ -26,6 +26,9 @@
 		"url": "git+https://github.com/empowsec/empowsec-msp-toolkit.git",
 		"directory": "n8n"
 	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"engines": {
 		"node": ">=22"
 	},
