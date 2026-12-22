@@ -26,7 +26,7 @@ describe('package', () => {
 		expect(pkg.name).toBe('n8n-nodes-empowsec');
 		expect(pkg.license).toBe('MIT');
 		expect(pkg.author).toEqual({
-			name: 'EmpowSec Corporation',
+			name: 'empowsec Corporation',
 			email: 'support@empowsec.com',
 			url: 'https://empowsec.com',
 		});

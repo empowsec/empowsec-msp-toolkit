@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "empowsec-msp"
-version = "0.1.0"
-description = "Command line tools for MSPs and partners on the EmpowSec Partner API: onboard client companies, reconcile seats with your PSA, export usage for billing, pull portfolio reports."
+version = "0.1.1"
+description = "Command line tools for MSPs and partners on the empowsec Partner API: onboard client companies, reconcile seats with your PSA, export usage for billing, pull portfolio reports."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "EmpowSec Corporation", email = "support@empowsec.com" }]
-maintainers = [{ name = "EmpowSec Corporation", email = "support@empowsec.com" }]
+authors = [{ name = "empowsec Corporation", email = "support@empowsec.com" }]
+maintainers = [{ name = "empowsec Corporation", email = "support@empowsec.com" }]
 keywords = [
     "empowsec",
     "msp",

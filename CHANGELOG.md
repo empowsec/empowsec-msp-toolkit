@@ -5,6 +5,21 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). The CLI (`empowsec-msp`) and the n8n node
 (`n8n-nodes-empowsec`) are versioned separately; both start at 0.1.0.
 
+## [n8n 0.1.3] - 2026-12-22
+
+### Changed
+
+- Brand name written as empowsec (`n8n-nodes-empowsec`: node and credential display names, descriptions,
+  error message prefix and package metadata; the node and credential type names are unchanged, so
+  existing workflows keep working).
+
+## [cli 0.1.1] - 2026-12-22
+
+### Changed
+
+- Brand name written as empowsec (`empowsec-msp`: help texts, messages and package metadata; commands,
+  options and environment variables are unchanged).
+
 ## [n8n 0.1.2] - 2026-12-22
 
 ### Changed
@@ -45,6 +60,8 @@ All notable changes to this project are documented here. The format follows
 - `spec/empowsec-api.yaml` (EmpowSec API description 1.4.0) with `scripts/update_spec.py`, and
   parity tests in both parts.
 
+[n8n 0.1.3]: https://github.com/empowsec/empowsec-msp-toolkit/releases/tag/n8n-v0.1.3
+[cli 0.1.1]: https://github.com/empowsec/empowsec-msp-toolkit/releases/tag/cli-v0.1.1
 [n8n 0.1.2]: https://github.com/empowsec/empowsec-msp-toolkit/releases/tag/n8n-v0.1.2
 [n8n 0.1.1]: https://github.com/empowsec/empowsec-msp-toolkit/releases/tag/n8n-v0.1.1
 [0.1.0]: https://github.com/empowsec/empowsec-msp-toolkit/releases/tag/cli-v0.1.0

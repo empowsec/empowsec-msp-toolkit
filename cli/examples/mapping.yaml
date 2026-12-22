@@ -1,4 +1,4 @@
-# Mapping between EmpowSec companies and your PSA, for:
+# Mapping between empowsec companies and your PSA, for:
 #   empowsec-msp usage export --mapping mapping.yaml
 #   empowsec-msp seats reconcile --from psa-seats.csv --mapping mapping.yaml
 # Company IDs: empowsec-msp companies list

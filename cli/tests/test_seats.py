@@ -277,7 +277,7 @@ def test_reconcile_by_empowsec_id_and_fail_on_diff(run: Run, api: SpecMock, tmp_
         ("Name,Total\nAcme,5\n", [], "Cannot find the seats column"),
         ("Notes,Seats\nAcme,5\n", [], "Cannot find a client column"),
         ("Company,Seats\nAcme,5\n", ["--seats-column", "Licences Total"], "The CSV has no column 'Licences Total'"),
-        ("empowsec_company_id,Seats\nabc,5\n", [], "is not an EmpowSec company ID"),
+        ("empowsec_company_id,Seats\nabc,5\n", [], "is not an empowsec company ID"),
         ("", [], "is empty"),
     ],
 )

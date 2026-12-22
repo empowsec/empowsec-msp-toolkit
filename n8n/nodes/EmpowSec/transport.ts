@@ -169,7 +169,7 @@ function apiError(
 		context.getNode(),
 		(details.body ?? (error as JsonObject)) as JsonObject,
 		{
-			message: message ? `EmpowSec: ${message}` : undefined,
+			message: message ? `empowsec: ${message}` : undefined,
 			description: description || undefined,
 			httpCode: details.status ? String(details.status) : undefined,
 			itemIndex,

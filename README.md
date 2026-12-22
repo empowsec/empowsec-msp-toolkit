@@ -1,14 +1,14 @@
-# EmpowSec MSP toolkit
+# empowsec MSP toolkit
 
 Open-source tools for MSPs, resellers and other partners who manage client companies on
-[EmpowSec](https://empowsec.com) (security awareness training, phishing simulation and mail security)
-through the **EmpowSec Partner API**:
+[empowsec](https://empowsec.com) (security awareness training, phishing simulation and mail security)
+through the **empowsec Partner API**:
 
 | Part | What it is | For |
 |---|---|---|
 | [`cli/`](cli/README.md) | **`empowsec-msp`**, a command line tool (Python 3.10+) | Onboarding clients, seat reconciliation with your PSA, usage export for billing, portfolio reports, dead accounts |
 | [`n8n/`](n8n/README.md) | **`n8n-nodes-empowsec`**, an n8n community node | Workflows with the Partner API and the Company API: companies, seats, users, reports, governance evidence |
-| [`docs/psa/`](docs/psa/README.md) | Guides for ConnectWise PSA, Autotask and HaloPSA | Moving seat counts and billable usage between your PSA and EmpowSec with CSV files |
+| [`docs/psa/`](docs/psa/README.md) | Guides for ConnectWise PSA, Autotask and HaloPSA | Moving seat counts and billable usage between your PSA and empowsec with CSV files |
 
 Both parts call only operations of the published
 [OpenAPI description](https://app.empowsec.com/docs/api/openapi.yaml) (a copy is in
@@ -39,7 +39,7 @@ Details and other ways: [cli/README.md](cli/README.md#install).
 Keys and client secrets are shown once. Keep them in environment variables, a secret store, the OS
 keyring (CLI) or n8n credentials (node), never in files or scripts. Give each credential only the
 scopes it needs: the scope tables are in [cli/README.md](cli/README.md#credentials-and-scopes) and
-[n8n/README.md](n8n/README.md#scopes). API access must be part of your EmpowSec plan.
+[n8n/README.md](n8n/README.md#scopes). API access must be part of your empowsec plan.
 
 ## Quick start (CLI)
 
@@ -59,8 +59,8 @@ Examples: [clients.yaml](cli/examples/clients.yaml), [mapping.yaml](cli/examples
 
 ## Quick start (n8n)
 
-1. Add an **EmpowSec API** credential with your Partner API key.
-2. Add the **EmpowSec** node, set **API** to *Partner API*, **Resource** to *Company* and
+1. Add an **empowsec API** credential with your Partner API key.
+2. Add the **empowsec** node, set **API** to *Partner API*, **Resource** to *Company* and
    **Operation** to *Get Many*, and turn on **Return All**.
 3. Run it: one item per client company. See [example workflows](n8n/README.md#example-workflows).
 
@@ -68,8 +68,8 @@ Examples: [clients.yaml](cli/examples/clients.yaml), [mapping.yaml](cli/examples
 
 | Setting | CLI | n8n node |
 |---|---|---|
-| API key | `EMPOWSEC_API_KEY` (or a variable named per profile, or the OS keyring) | EmpowSec API credential |
-| OAuth client | `--client-id` per profile, secret in `EMPOWSEC_CLIENT_SECRET` or the keyring | EmpowSec OAuth2 API credential |
+| API key | `EMPOWSEC_API_KEY` (or a variable named per profile, or the OS keyring) | empowsec API credential |
+| OAuth client | `--client-id` per profile, secret in `EMPOWSEC_CLIENT_SECRET` or the keyring | empowsec OAuth2 API credential |
 | Base URL | `--base-url` or profile `base_url` (default `https://app.empowsec.com`) | Credential field Base URL |
 | Profiles | `EMPOWSEC_MSP_PROFILE`, `-p/--profile`, file from `EMPOWSEC_MSP_CONFIG` | One credential per account |
 | Output | `-o table`, `json` or `csv` | n8n items |
@@ -80,7 +80,7 @@ Examples: [clients.yaml](cli/examples/clients.yaml), [mapping.yaml](cli/examples
 |---|---|---|
 | 401 `UNAUTHORIZED` | The key is wrong, revoked or expired, the OAuth client is inactive, or the key belongs to the other API | Check the key; Partner API keys start with `rsk_`, Company API keys with `csk_` |
 | 403 `FORBIDDEN` "Missing required scope: ..." | The credential lacks the scope | Add the scope named in the message |
-| 403 `API_NOT_INCLUDED` | API access is not part of the plan | Contact EmpowSec |
+| 403 `API_NOT_INCLUDED` | API access is not part of the plan | Contact empowsec |
 | 429 `TOO_MANY_REQUESTS` | More than 60 requests a minute per credential | Both tools wait for `Retry-After` and retry twice; spread large jobs over time |
 | 422 | The API refused the input; the message and field errors say why | Fix the input; the error code is shown |
 
@@ -101,10 +101,10 @@ cd cli && pytest --cov                    # see CONTRIBUTING.md for the setup
 cd n8n && npm ci && npm run lint && npm run build && npm test
 ```
 
-All tests run offline and never call the EmpowSec service. See [CONTRIBUTING.md](CONTRIBUTING.md).
+All tests run offline and never call the empowsec service. See [CONTRIBUTING.md](CONTRIBUTING.md).
 Security issues: [SECURITY.md](SECURITY.md), privately to support@empowsec.com.
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 EmpowSec Corporation. Use of the EmpowSec API is governed by the
-[EmpowSec Terms of Service](https://www.empowsec.com/en/terms).
+[MIT](LICENSE). Copyright (c) 2026 empowsec Corporation. Use of the empowsec API is governed by the
+[empowsec Terms of Service](https://www.empowsec.com/en/terms).

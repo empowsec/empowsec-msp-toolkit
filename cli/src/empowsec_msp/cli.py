@@ -56,7 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
     common = _common_options(suppress=True)
     parser = argparse.ArgumentParser(
         prog="empowsec-msp",
-        description="Tools for MSPs and partners on the EmpowSec Partner API.",
+        description="Tools for MSPs and partners on the empowsec Partner API.",
         epilog=EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,
         parents=[common],

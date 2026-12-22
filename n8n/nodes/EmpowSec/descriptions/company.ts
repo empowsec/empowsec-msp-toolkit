@@ -249,7 +249,7 @@ export const companyFields: INodeProperties[] = [
 		required: true,
 		displayOptions: { show: { resource: ['user'], operation: ['create'] } },
 		default: '',
-		description: 'An address that already has an EmpowSec account gets an invitation instead',
+		description: 'An address that already has an empowsec account gets an invitation instead',
 	},
 	{
 		displayName: 'Role',

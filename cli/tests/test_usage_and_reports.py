@@ -155,7 +155,7 @@ def test_usage_export_rejects_bad_months(run: Run, api: SpecMock, month: str) ->
     ("content", "message"),
     [
         ("quantity: everything\n", "quantity must be one of"),
-        ("companies:\n  acme: {psa_id: A}\n", "must be an EmpowSec company ID"),
+        ("companies:\n  acme: {psa_id: A}\n", "must be an empowsec company ID"),
         ("companies:\n  101: {price: 3}\n", "unknown keys price"),
         ("colour: blue\n", "unknown keys colour"),
         ("- 1\n- 2\n", "must be a YAML mapping"),

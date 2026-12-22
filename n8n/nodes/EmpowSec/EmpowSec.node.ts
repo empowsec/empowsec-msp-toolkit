@@ -65,16 +65,16 @@ export function toItems(plan: RequestPlan, response: IDataObject): IDataObject[]
 
 export class EmpowSec implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'EmpowSec',
+		displayName: 'empowsec',
 		name: 'empowSec',
 		icon: { light: 'file:../../icons/empowsec.svg', dark: 'file:../../icons/empowsec.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Manage client companies, seats and users, and read training, phishing and governance data in EmpowSec',
+			'Manage client companies, seats and users, and read training, phishing and governance data in empowsec',
 		defaults: {
-			name: 'EmpowSec',
+			name: 'empowsec',
 		},
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],

@@ -454,7 +454,7 @@ export const partnerFields: INodeProperties[] = [
 		required: true,
 		displayOptions: { show: { resource: ['partnerUser'], operation: ['create'] } },
 		default: '',
-		description: 'An address that already has an EmpowSec account gets an invitation instead',
+		description: 'An address that already has an empowsec account gets an invitation instead',
 	},
 	{
 		displayName: 'Password',

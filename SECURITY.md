@@ -11,7 +11,7 @@ informed until the issue is resolved. Please give us reasonable time to release 
 disclose the issue.
 
 This covers the code in this repository (the `empowsec-msp` CLI and the `n8n-nodes-empowsec`
-node). For issues in the EmpowSec service itself, use the same address.
+node). For issues in the empowsec service itself, use the same address.
 
 ## How credentials are handled
 
@@ -37,7 +37,7 @@ node). For issues in the EmpowSec service itself, use the same address.
 - TLS certificate verification is always on; the base URL must use `https://` (`http://` only for
   `localhost` test servers). Requests have timeouts. Retries on 429 (and 5xx for idempotent
   requests) honour `Retry-After`.
-- Only EmpowSec API operations of the published OpenAPI description are called. There is no
+- Only empowsec API operations of the published OpenAPI description are called. There is no
   telemetry, and version 0.1.0 calls no PSA API.
 
 ## Supported versions

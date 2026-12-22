@@ -7,13 +7,14 @@ import type {
 } from 'n8n-workflow';
 
 /**
- * An EmpowSec API key: a Partner API key (rsk_...) or a Company API key (csk_...).
+ * An empowsec API key: a Partner API key (rsk_...) or a Company API key (csk_...).
  * The key decides which API the node may call; the scopes of the key decide which operations.
  */
 export class EmpowSecApi implements ICredentialType {
 	name = 'empowSecApi';
 
-	displayName = 'EmpowSec API';
+	// eslint-disable-next-line n8n-nodes-base/cred-class-field-display-name-miscased -- the brand is written in lowercase
+	displayName = 'empowsec API';
 
 	icon: Icon = { light: 'file:../icons/empowsec.svg', dark: 'file:../icons/empowsec.dark.svg' };
 
@@ -35,7 +36,7 @@ export class EmpowSecApi implements ICredentialType {
 			name: 'baseUrl',
 			type: 'string',
 			default: 'https://app.empowsec.com',
-			description: 'The EmpowSec API origin. Change it only when EmpowSec support asks you to.',
+			description: 'The empowsec API origin. Change it only when empowsec support asks you to.',
 		},
 	];
 

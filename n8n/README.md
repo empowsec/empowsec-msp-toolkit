@@ -1,6 +1,6 @@
 # n8n-nodes-empowsec
 
-An [n8n](https://n8n.io/) community node for [EmpowSec](https://empowsec.com) (security awareness
+An [n8n](https://n8n.io/) community node for [empowsec](https://empowsec.com) (security awareness
 training, phishing simulation and mail security). Use it in n8n workflows to:
 
 - **MSPs and resellers (Partner API)**: create, update, suspend and delete client companies, set and
@@ -46,18 +46,18 @@ npm install /path/to/n8n-nodes-empowsec-0.1.0.tgz
 
 The node has two credential types. Choose one with **Authentication** in the node.
 
-### EmpowSec API (API key)
+### empowsec API (API key)
 
 | Field    | Value                                                                                                                                                           |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | API Key  | A **Partner API key** (`rsk_...`) from the partner portal under **API Access**, or a **Company API key** (`csk_...`) from the API page of your company settings |
-| Base URL | `https://app.empowsec.com` (change only when EmpowSec support asks you to)                                                                                      |
+| Base URL | `https://app.empowsec.com` (change only when empowsec support asks you to)                                                                                      |
 
 The key is sent as `Authorization: Bearer <key>` and is stored encrypted by n8n. The credential test
 lists one company (Partner API key, needs `companies:read`) or one user (Company API key, needs
 `users:read`).
 
-### EmpowSec OAuth2 API (client credentials)
+### empowsec OAuth2 API (client credentials)
 
 | Field                     | Value                                                                                               |
 | ------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -172,34 +172,34 @@ A SIEM connector test always answers 200: the node outputs the result (`ok`, `st
 waiting events; they are sent on resume.
 
 Not in 0.1.0: bulk user import, compliance packs and control evidence, creating, changing and deleting
-SIEM connectors (enter connector secrets in the EmpowSec app, not in workflows), SIEM delivery lists and
+SIEM connectors (enter connector secrets in the empowsec app, not in workflows), SIEM delivery lists and
 retries, and the evidence export file download.
 
-When you create a user whose address already has an EmpowSec account, the API sends an invitation
+When you create a user whose address already has an empowsec account, the API sends an invitation
 instead (422 `INVITATION_SENT`). The node outputs that answer as the result instead of failing.
 
 The node can be used as a tool by n8n AI agents (`usableAsTool`).
 
 ## Example workflows
 
-**New client from your PSA or CRM.** Webhook (or PSA trigger) > EmpowSec: Partner API, Company,
-Create (name, contact e-mail, seats) > EmpowSec: Partner API, User, Create (the client's first admin
+**New client from your PSA or CRM.** Webhook (or PSA trigger) > empowsec: Partner API, Company,
+Create (name, contact e-mail, seats) > empowsec: Partner API, User, Create (the client's first admin
 with role Company Admin, Company ID `{{$json.id}}`).
 
-**Monthly seat true-up.** Schedule Trigger (first of the month) > EmpowSec: Partner API, Report, Get
+**Monthly seat true-up.** Schedule Trigger (first of the month) > empowsec: Partner API, Report, Get
 Usage Report, Split by Company > Spreadsheet File or your PSA node to add billable lines from
 `seats.used` and `seats.limit`.
 
-**Contract change.** PSA webhook > EmpowSec: Partner API, Seat, Update (`seat_limit` from the contract).
+**Contract change.** PSA webhook > empowsec: Partner API, Seat, Update (`seat_limit` from the contract).
 
-**Offboarding.** HR system or identity provider > EmpowSec: Company API, User, Get Many (search by
-e-mail) > EmpowSec: Company API, User, Update (Is Active = false).
+**Offboarding.** HR system or identity provider > empowsec: Company API, User, Get Many (search by
+e-mail) > empowsec: Company API, User, Update (Is Active = false).
 
-**Weekly governance evidence to a ticket or chat.** Schedule Trigger > EmpowSec: Company API,
+**Weekly governance evidence to a ticket or chat.** Schedule Trigger > empowsec: Company API,
 Governance, Get SIEM Connector Health > IF `delivery_state` is not `healthy` > Slack or e-mail.
 
 **Pause the SIEM feed during maintenance.** Schedule Trigger (start of the SIEM maintenance window) >
-EmpowSec: Company API, Governance, Pause SIEM Connector; a second Schedule Trigger at the end of the
+empowsec: Company API, Governance, Pause SIEM Connector; a second Schedule Trigger at the end of the
 window > Resume SIEM Connector > Test SIEM Connector > IF `ok` is false > Slack or e-mail. Events
 recorded during the pause are not sent to the connector; events that were already waiting are.
 
@@ -262,5 +262,5 @@ submitted for verification in the n8n Creator Portal (see
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 EmpowSec Corporation. Use of the EmpowSec API is governed by the
-[EmpowSec Terms of Service](https://www.empowsec.com/en/terms).
+[MIT](LICENSE). Copyright (c) 2026 empowsec Corporation. Use of the empowsec API is governed by the
+[empowsec Terms of Service](https://www.empowsec.com/en/terms).

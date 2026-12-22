@@ -1,13 +1,13 @@
-"""The mapping file: how EmpowSec companies are called in your PSA and which product code they bill under.
+"""The mapping file: how empowsec companies are called in your PSA and which product code they bill under.
 
 Used by ``usage export`` (product codes, PSA identifiers, billable quantity) and ``seats reconcile``
-(matching PSA rows to EmpowSec companies). YAML::
+(matching PSA rows to empowsec companies). YAML::
 
     default_product_code: EMPOWSEC-SAT        # product / service code in your PSA
     quantity: seats_used                      # seats_used | seat_limit | max | active_users
     skip_statuses: [suspended]                # companies left out of the export
     companies:
-      101:                                    # EmpowSec company ID
+      101:                                    # empowsec company ID
         psa_id: "ACME001"                     # company / account identifier in the PSA
         psa_name: "Acme Example Limited"      # name as the PSA writes it
         product_code: EMPOWSEC-SAT-PLUS       # overrides default_product_code
@@ -103,14 +103,14 @@ def parse_mapping(data: Any, source: str = "mapping") -> PsaMapping:
     result.skip_statuses = [s.casefold() for s in statuses]
     companies = data.get("companies") or {}
     if not isinstance(companies, Mapping):
-        raise ConfigError(f"{source}: companies must map EmpowSec company IDs to settings.")
+        raise ConfigError(f"{source}: companies must map empowsec company IDs to settings.")
     company_keys = {"psa_id", "psa_name", "product_code", "agreement", "quantity", "skip"}
     for raw_id, settings in companies.items():
         where = f"{source}: companies.{raw_id}"
         try:
             company_id = int(raw_id)
         except (TypeError, ValueError):
-            raise ConfigError(f"{where}: the key must be an EmpowSec company ID (a number).") from None
+            raise ConfigError(f"{where}: the key must be an empowsec company ID (a number).") from None
         settings = settings or {}
         if not isinstance(settings, Mapping):
             raise ConfigError(f"{where} must be a mapping.")

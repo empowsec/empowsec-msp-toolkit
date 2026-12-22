@@ -77,28 +77,28 @@ def add_parsers(subparsers: Any, common: argparse.ArgumentParser) -> None:
     reconcile = actions.add_parser(
         "reconcile",
         parents=[common],
-        help="Compare contracted seats from a PSA CSV export with EmpowSec allocations.",
+        help="Compare contracted seats from a PSA CSV export with empowsec allocations.",
         description=(
             "Reads contracted seats per client from a CSV export of your PSA, compares them with the seat "
-            "limits in EmpowSec and prints the differences. --apply sets the EmpowSec limits to the PSA "
+            "limits in empowsec and prints the differences. --apply sets the empowsec limits to the PSA "
             "figures. Rows for the same client are added up."
         ),
     )
     reconcile.add_argument("--from", dest="source", required=True, metavar="CSV", help="CSV export of the PSA.")
-    reconcile.add_argument("--mapping", help="Mapping file (PSA names and IDs of EmpowSec companies).")
+    reconcile.add_argument("--mapping", help="Mapping file (PSA names and IDs of empowsec companies).")
     reconcile.add_argument("--company-column", help="Column with the client name (default: detected).")
     reconcile.add_argument("--psa-id-column", help="Column with the PSA's client ID (default: detected).")
     reconcile.add_argument(
-        "--empowsec-id-column", help="Column with the EmpowSec company ID (default: empowsec_company_id)."
+        "--empowsec-id-column", help="Column with the empowsec company ID (default: empowsec_company_id)."
     )
     reconcile.add_argument("--seats-column", help="Column with the contracted seats (default: detected).")
     reconcile.add_argument("--delimiter", help="CSV delimiter (default: detected from , ; or tab).")
-    reconcile.add_argument("--apply", action="store_true", help="Set the EmpowSec limits to the PSA figures.")
+    reconcile.add_argument("--apply", action="store_true", help="Set the empowsec limits to the PSA figures.")
     reconcile.add_argument(
         "--type", choices=("hard", "soft"), help="Limit type for changed companies (default: keep the current one)."
     )
     reconcile.add_argument(
-        "--ignore-unlisted", action="store_true", help="Do not list EmpowSec companies that are not in the CSV."
+        "--ignore-unlisted", action="store_true", help="Do not list empowsec companies that are not in the CSV."
     )
     reconcile.add_argument(
         "--fail-on-diff", action="store_true", help="Exit with code 10 when differences remain (for monitoring)."
@@ -214,7 +214,7 @@ class PsaLine:
 
 @dataclass
 class Contract:
-    """The contracted seats of one EmpowSec company (or of one unmatched PSA client)."""
+    """The contracted seats of one empowsec company (or of one unmatched PSA client)."""
 
     psa_company: str | None
     psa_id: str | None
@@ -302,7 +302,7 @@ def read_psa_csv(
             continue  # blank line
         raw_empowsec = (record.get(empowsec_col) or "").strip() if empowsec_col else ""
         if raw_empowsec and not raw_empowsec.isdigit():
-            raise ConfigError(f"Line {index}: {raw_empowsec!r} is not an EmpowSec company ID.")
+            raise ConfigError(f"Line {index}: {raw_empowsec!r} is not an empowsec company ID.")
         lines.append(
             PsaLine(
                 line=index,
@@ -375,7 +375,7 @@ def reconcile_seats(ctx: Context, args: argparse.Namespace) -> ExitCode:
                 "status": "unmatched",
                 "psa_seats": contract.seats,
                 "action": "add the client to the mapping file",
-                "result": f"no EmpowSec company found (CSV line {contract.lines[0]})",
+                "result": f"no empowsec company found (CSV line {contract.lines[0]})",
             }
         )
     if not args.ignore_unlisted:

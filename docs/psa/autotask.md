@@ -1,6 +1,6 @@
 # Autotask
 
-How to reconcile EmpowSec seats with Autotask contracts and bring EmpowSec usage into Autotask
+How to reconcile empowsec seats with Autotask contracts and bring empowsec usage into Autotask
 billing with `empowsec-msp`.
 
 **Version 0.1.0 does not call the Autotask API.** It works with CSV files you export from and import
@@ -8,18 +8,18 @@ into Autotask. Menu names differ between versions and your configuration.
 
 ## 1. Set up the mapping
 
-In Autotask, EmpowSec is usually billed as a **service** (units) on a recurring service **contract**
+In Autotask, empowsec is usually billed as a **service** (units) on a recurring service **contract**
 of each organization (account). Note for each client:
 
 | Autotask | Mapping file key |
 |---|---|
 | Organization (account) ID, or your account number | `psa_id` |
-| Organization (account) name | `psa_name` (only if it differs from the name in EmpowSec) |
-| Service name or code of EmpowSec | `product_code` (or `default_product_code`) |
+| Organization (account) name | `psa_name` (only if it differs from the name in empowsec) |
+| Service name or code of empowsec | `product_code` (or `default_product_code`) |
 | Contract name | `agreement` |
 
 ```yaml
-default_product_code: EmpowSec Security Awareness
+default_product_code: empowsec Security Awareness
 quantity: seats_used
 companies:
   101:
@@ -31,9 +31,9 @@ companies:
 ## 2. Export the contracted seats
 
 You need one row per organization (or per contract service) with the organization and the units of
-the EmpowSec service. Common ways:
+the empowsec service. Common ways:
 
-- a **LiveReport** or report on contract services (units), filtered to the EmpowSec service, with
+- a **LiveReport** or report on contract services (units), filtered to the empowsec service, with
   organization ID, organization name, contract name and units, exported as CSV;
 - or the services of each contract, exported from the contract, for a small number of clients.
 
@@ -42,7 +42,7 @@ detected automatically:
 
 ```csv
 Account Name,Account ID,Contract,Service,Units
-Acme Example Limited,29684512,Managed Services 2026,EmpowSec Security Awareness,50
+Acme Example Limited,29684512,Managed Services 2026,empowsec Security Awareness,50
 ```
 
 Other names: name them with `--company-column`, `--psa-id-column` and `--seats-column`. Several
@@ -74,7 +74,7 @@ empowsec-msp usage export --month 2026-11 --mapping mapping.yaml --out usage-202
 
 Ways to apply it:
 
-- **Contract service units**: adjust the units of the EmpowSec service on each contract to
+- **Contract service units**: adjust the units of the empowsec service on each contract to
   `quantity`, effective from the billing month, before the billing run. Autotask records unit changes
   with an effective date, so earlier periods stay as they were invoiced.
 - **Charges**: add a contract or ticket **charge** for overage. If your instance uses the Autotask

@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve the EmpowSec MSP toolkit. Bug reports, documentation fixes and pull
+Thank you for helping improve the empowsec MSP toolkit. Bug reports, documentation fixes and pull
 requests are welcome. Security problems go to support@empowsec.com, never to a public issue (see
 [SECURITY.md](SECURITY.md)).
 
@@ -9,7 +9,7 @@ requests are welcome. Security problems go to support@empowsec.com, never to a p
 - Both parts call only operations of the public
   [OpenAPI description](https://app.empowsec.com/docs/api/openapi.yaml), copied to
   `spec/empowsec-api.yaml`. New API features arrive here after they are in that description.
-- Tests never reach the network or the EmpowSec service: the CLI tests answer every request with a
+- Tests never reach the network or the empowsec service: the CLI tests answer every request with a
   mock built from the spec's examples, the n8n tests mock n8n's request helper.
 - Use `example.com` addresses and fake names ("Jane Example") in tests, examples and issues.
 - Never put real credentials in code, tests, fixtures or issues.
@@ -69,7 +69,7 @@ agree that your contribution is licensed under the [MIT License](LICENSE).
 Both parts are published from GitHub Actions; no long-lived token has to be stored.
 
 **CLI to PyPI** (`.github/workflows/publish-cli.yml`, tag `cli-vX.Y.Z`). The `empowsec` client must be
-on PyPI first. One-time setup by an owner of the PyPI account of EmpowSec Corporation: add a
+on PyPI first. One-time setup by an owner of the PyPI account of empowsec Corporation: add a
 (pending) trusted publisher for the project `empowsec-msp` with owner `empowsec`, repository
 `empowsec-msp-toolkit`, workflow `publish-cli.yml`, environment `pypi`, and create the environment
 `pypi` in the GitHub repository settings. Each release: update `version` in `cli/pyproject.toml` and
@@ -78,7 +78,7 @@ on PyPI first. One-time setup by an owner of the PyPI account of EmpowSec Corpor
 
 **n8n node to npm** (`.github/workflows/publish-n8n.yml`, tag `n8n-vX.Y.Z`). n8n requires community
 nodes to be published from GitHub Actions with npm provenance. One-time setup by an owner of the npm
-account of EmpowSec Corporation: publish access for `n8n-nodes-empowsec` with a trusted publisher
+account of empowsec Corporation: publish access for `n8n-nodes-empowsec` with a trusted publisher
 (GitHub Actions, owner `empowsec`, repository `empowsec-msp-toolkit`, workflow `publish-n8n.yml`,
 environment `npm`), or an `NPM_TOKEN` repository secret as a fallback; create the environment `npm`.
 Each release: update `version` in `n8n/package.json` (`npm version X.Y.Z --no-git-tag-version` in

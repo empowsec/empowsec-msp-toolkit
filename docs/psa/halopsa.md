@@ -1,6 +1,6 @@
 # HaloPSA
 
-How to reconcile EmpowSec seats with HaloPSA contracts or recurring invoices and bring EmpowSec usage
+How to reconcile empowsec seats with HaloPSA contracts or recurring invoices and bring empowsec usage
 into HaloPSA billing with `empowsec-msp`.
 
 **Version 0.1.0 does not call the HaloPSA API.** It works with CSV files you export from and import
@@ -8,14 +8,14 @@ into HaloPSA. Menu names differ between versions and your configuration.
 
 ## 1. Set up the mapping
 
-In HaloPSA, EmpowSec is usually billed as a line of a **recurring invoice** (or a contract) of each
-customer, with an **item** for the EmpowSec service. Note for each client:
+In HaloPSA, empowsec is usually billed as a line of a **recurring invoice** (or a contract) of each
+customer, with an **item** for the empowsec service. Note for each client:
 
 | HaloPSA | Mapping file key |
 |---|---|
 | Customer ID or customer reference | `psa_id` |
-| Customer name | `psa_name` (only if it differs from the name in EmpowSec) |
-| Item code (or item name) of EmpowSec | `product_code` (or `default_product_code`) |
+| Customer name | `psa_name` (only if it differs from the name in empowsec) |
+| Item code (or item name) of empowsec | `product_code` (or `default_product_code`) |
 | Contract reference or recurring invoice name | `agreement` |
 
 ```yaml
@@ -31,9 +31,9 @@ companies:
 ## 2. Export the contracted seats
 
 You need one row per customer (or per recurring invoice line) with the customer and the quantity of
-the EmpowSec item. Common ways:
+the empowsec item. Common ways:
 
-- a **report** on recurring invoice lines (or contract lines), filtered to the EmpowSec item, with
+- a **report** on recurring invoice lines (or contract lines), filtered to the empowsec item, with
   customer ID, customer name, contract and quantity, exported as CSV;
 - or the recurring invoice lines exported from the list view, for a small number of clients.
 
@@ -74,7 +74,7 @@ empowsec-msp usage export --month 2026-11 --mapping mapping.yaml --out usage-202
 
 Ways to apply it:
 
-- **Recurring invoice lines**: set the quantity of the EmpowSec line of each recurring invoice to
+- **Recurring invoice lines**: set the quantity of the empowsec line of each recurring invoice to
   `quantity` before the invoices are generated. If your instance uses HaloPSA's data import for
   recurring invoice lines, map the columns as in the table above; otherwise update the lines by hand
   from the CSV.

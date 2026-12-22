@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-empowsec",
-	"version": "0.1.2",
-	"description": "n8n community node for the EmpowSec Partner API and Company API: client companies, seats, users, training and phishing reports, dead accounts and governance evidence.",
+	"version": "0.1.3",
+	"description": "n8n community node for the empowsec Partner API and Company API: client companies, seats, users, training and phishing reports, dead accounts and governance evidence.",
 	"license": "MIT",
 	"homepage": "https://github.com/empowsec/empowsec-msp-toolkit/tree/main/n8n#readme",
 	"bugs": {
@@ -17,7 +17,7 @@
 		"msp"
 	],
 	"author": {
-		"name": "EmpowSec Corporation",
+		"name": "empowsec Corporation",
 		"email": "support@empowsec.com",
 		"url": "https://empowsec.com"
 	},

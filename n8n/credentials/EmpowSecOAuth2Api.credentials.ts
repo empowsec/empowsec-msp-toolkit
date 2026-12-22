@@ -1,7 +1,7 @@
 import type { Icon, ICredentialType, INodeProperties } from 'n8n-workflow';
 
 /**
- * An EmpowSec OAuth client (client credentials grant). n8n fetches the access token from
+ * An empowsec OAuth client (client credentials grant). n8n fetches the access token from
  * /api/v1/reseller/oauth/token (Partner API) or /api/v1/company/oauth/token (Company API) and renews it.
  */
 export class EmpowSecOAuth2Api implements ICredentialType {
@@ -9,7 +9,8 @@ export class EmpowSecOAuth2Api implements ICredentialType {
 
 	extends = ['oAuth2Api'];
 
-	displayName = 'EmpowSec OAuth2 API';
+	// eslint-disable-next-line n8n-nodes-base/cred-class-field-display-name-miscased -- the brand is written in lowercase
+	displayName = 'empowsec OAuth2 API';
 
 	icon: Icon = { light: 'file:../icons/empowsec.svg', dark: 'file:../icons/empowsec.dark.svg' };
 
@@ -39,7 +40,7 @@ export class EmpowSecOAuth2Api implements ICredentialType {
 			name: 'baseUrl',
 			type: 'string',
 			default: 'https://app.empowsec.com',
-			description: 'The EmpowSec API origin. Change it only when EmpowSec support asks you to.',
+			description: 'The empowsec API origin. Change it only when empowsec support asks you to.',
 		},
 		{
 			displayName: 'Grant Type',

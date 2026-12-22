@@ -1,14 +1,14 @@
-# empowsec-msp: command line tools for EmpowSec partners
+# empowsec-msp: command line tools for empowsec partners
 
 `empowsec-msp` is a command line tool for MSPs, resellers and other partners who manage client
-companies on [EmpowSec](https://empowsec.com) (security awareness training, phishing simulation and
-mail security). It works with the EmpowSec **Partner API** and covers the jobs partners repeat every
+companies on [empowsec](https://empowsec.com) (security awareness training, phishing simulation and
+mail security). It works with the empowsec **Partner API** and covers the jobs partners repeat every
 month:
 
 - **Onboard a client** in one command: company, seat allocation and first admin users. Safe to run
   again; `--dry-run` shows what would happen.
 - **Reconcile seats with your PSA**: compare the contracted seats from a CSV export of ConnectWise
-  PSA, Autotask, HaloPSA or any other PSA with the EmpowSec seat allocations, and apply the PSA figures.
+  PSA, Autotask, HaloPSA or any other PSA with the empowsec seat allocations, and apply the PSA figures.
 - **Export usage for billing**: one line per client company with seats, optional active users, and
   your PSA product codes, as CSV or JSON.
 - **Portfolio reports**: training, phishing, SMS and voice results per client company.
@@ -163,7 +163,7 @@ For each client the tool:
 1. looks for a company with the same name; creates it only when there is none,
 2. sets the seat allocation if it differs from the file (other company fields are not changed),
 3. adds each admin as `Company Admin` unless the address is already a member (a member with another
-   role is reported, not changed). An address that already has an EmpowSec account gets an
+   role is reported, not changed). An address that already has an empowsec account gets an
    invitation instead and joins once it is accepted (`invited`).
 
 Passwords never go in the file. New admins get the password from the environment variable you name
@@ -180,7 +180,7 @@ Export the contracted seats per client from your PSA as CSV (guides:
 
 ```bash
 empowsec-msp seats reconcile --from psa-seats.csv                 # print the differences
-empowsec-msp seats reconcile --from psa-seats.csv --apply         # set EmpowSec limits to the PSA figures
+empowsec-msp seats reconcile --from psa-seats.csv --apply         # set empowsec limits to the PSA figures
 empowsec-msp seats reconcile --from psa-seats.csv --fail-on-diff  # exit 10 on differences (monitoring)
 ```
 
@@ -194,7 +194,7 @@ ignored) or named with options:
 | `--psa-id-column` | psa id, account id, customer id, client id, company identifier, identifier |
 | `--empowsec-id-column` | empowsec company id, empowsec id |
 
-Rows are matched to EmpowSec companies by EmpowSec ID, then by PSA ID or PSA name from the
+Rows are matched to empowsec companies by empowsec ID, then by PSA ID or PSA name from the
 [mapping file](#the-mapping-file), then by exact company name. Several rows for the same client (for
 example two agreement lines) are added up. Quantities such as `25.00` are accepted. Comma, semicolon
 and tab delimiters and an Excel UTF-8 BOM are handled.
@@ -203,14 +203,14 @@ Each row of the result has a `status`:
 
 | Status | Meaning | `--apply` |
 |---|---|---|
-| `in_sync` | The EmpowSec limit equals the PSA seats. | nothing |
-| `differs` | The limits differ (`delta` = PSA - EmpowSec). | sets the limit, keeps the type (`--type` to change it) |
-| `unlimited` | The company has no limit in EmpowSec. | only with `--type hard` or `--type soft` |
-| `unmatched` | No EmpowSec company for this PSA client. | nothing: add it to the mapping file |
-| `not_in_psa` | An EmpowSec company without a PSA row (`--ignore-unlisted` hides these). | nothing |
+| `in_sync` | The empowsec limit equals the PSA seats. | nothing |
+| `differs` | The limits differ (`delta` = PSA - empowsec). | sets the limit, keeps the type (`--type` to change it) |
+| `unlimited` | The company has no limit in empowsec. | only with `--type hard` or `--type soft` |
+| `unmatched` | No empowsec company for this PSA client. | nothing: add it to the mapping file |
+| `not_in_psa` | An empowsec company without a PSA row (`--ignore-unlisted` hides these). | nothing |
 
 `over_contract` is `true` when more seats are in use than the PSA contract covers: a sign the contract
-needs a true-up. A limit below the seats in use is accepted by EmpowSec as a target; with a hard limit
+needs a true-up. A limit below the seats in use is accepted by empowsec as a target; with a hard limit
 the company cannot add users until it is back under the limit.
 
 ## Usage export for billing
@@ -225,7 +225,7 @@ One line per client company:
 | Column | Content |
 |---|---|
 | `billing_month` | The month given with `--month` (default: the current month, UTC) |
-| `company_id`, `company_name`, `status` | The EmpowSec company |
+| `company_id`, `company_name`, `status` | The empowsec company |
 | `psa_id`, `psa_name`, `agreement`, `product_code` | From the mapping file (`psa_name` defaults to the company name) |
 | `quantity`, `quantity_rule` | The billable quantity and how it was chosen |
 | `seat_limit_type`, `seat_limit`, `seats_used`, `utilization_percent` | From the usage report |
@@ -245,7 +245,7 @@ does not call any PSA API: you import the file yourself.
 
 ## The mapping file
 
-One YAML file connects EmpowSec companies to your PSA, for both `usage export` and `seats reconcile`
+One YAML file connects empowsec companies to your PSA, for both `usage export` and `seats reconcile`
 ([example](examples/mapping.yaml)):
 
 ```yaml
@@ -253,7 +253,7 @@ default_product_code: EMPOWSEC-SAT        # product / service code in your PSA
 quantity: seats_used                      # seats_used | seat_limit | max | active_users
 skip_statuses: [suspended]                # left out of the usage export
 companies:
-  101:                                    # EmpowSec company ID (companies list)
+  101:                                    # empowsec company ID (companies list)
     psa_id: "ACME001"                     # client / account ID in the PSA
     psa_name: "Acme Example Limited"      # client name as the PSA writes it
     product_code: EMPOWSEC-SAT-PLUS       # overrides default_product_code
@@ -373,5 +373,5 @@ table above matches it.
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 EmpowSec Corporation. Use of the EmpowSec API is governed by the
-[EmpowSec Terms of Service](https://www.empowsec.com/en/terms).
+[MIT](LICENSE). Copyright (c) 2026 empowsec Corporation. Use of the empowsec API is governed by the
+[empowsec Terms of Service](https://www.empowsec.com/en/terms).

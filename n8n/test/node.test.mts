@@ -518,7 +518,7 @@ describe('errors and retries', () => {
 			.call(context)
 			.catch((caught: unknown) => caught)) as NodeApiError;
 		expect(error).toBeInstanceOf(NodeApiError);
-		expect(error.message).toBe('EmpowSec: Missing required scope: companies:write');
+		expect(error.message).toBe('empowsec: Missing required scope: companies:write');
 		expect(error.description).toContain('Add the scope named in the message');
 		expect(error.description).toContain('Error code: FORBIDDEN');
 		expect(error.httpCode).toBe('403');
@@ -544,7 +544,7 @@ describe('errors and retries', () => {
 		const error = (await node.execute
 			.call(context)
 			.catch((caught: unknown) => caught)) as NodeApiError;
-		expect(error.message).toBe('EmpowSec: The given data was invalid.');
+		expect(error.message).toBe('empowsec: The given data was invalid.');
 		expect(error.description).toContain('The email has already been taken.');
 	});
 
@@ -618,7 +618,7 @@ describe('errors and retries', () => {
 		});
 		const [items] = await node.execute.call(context);
 		expect(items).toEqual([
-			{ json: { error: 'EmpowSec: Company not found' }, pairedItem: { item: 0 } },
+			{ json: { error: 'empowsec: Company not found' }, pairedItem: { item: 0 } },
 			{ json: COMPANY, pairedItem: { item: 1 } },
 		]);
 	});

@@ -1,6 +1,6 @@
 # ConnectWise PSA
 
-How to reconcile EmpowSec seats with ConnectWise PSA agreements and bring EmpowSec usage into
+How to reconcile empowsec seats with ConnectWise PSA agreements and bring empowsec usage into
 ConnectWise PSA billing with `empowsec-msp`.
 
 **Version 0.1.0 does not call the ConnectWise PSA API.** It works with CSV files you export from and
@@ -8,14 +8,14 @@ import into ConnectWise PSA. Menu names differ between versions and your configu
 
 ## 1. Set up the mapping
 
-In ConnectWise PSA, EmpowSec is usually billed as a product **addition** on a recurring
+In ConnectWise PSA, empowsec is usually billed as a product **addition** on a recurring
 **agreement** of each company. Note for each client:
 
 | ConnectWise PSA | Mapping file key |
 |---|---|
 | Company ID (the short identifier of the company) | `psa_id` |
-| Company name | `psa_name` (only if it differs from the name in EmpowSec) |
-| Product ID of the EmpowSec addition | `product_code` (or `default_product_code`) |
+| Company name | `psa_name` (only if it differs from the name in empowsec) |
+| Product ID of the empowsec addition | `product_code` (or `default_product_code`) |
 | Agreement name | `agreement` |
 
 ```yaml
@@ -30,10 +30,10 @@ companies:
 
 ## 2. Export the contracted seats
 
-You need one row per company (or per addition) with the company and the quantity of the EmpowSec
+You need one row per company (or per addition) with the company and the quantity of the empowsec
 addition. Common ways:
 
-- a **report** (Report Writer or a custom report) on agreement additions, filtered to the EmpowSec
+- a **report** (Report Writer or a custom report) on agreement additions, filtered to the empowsec
   product, with the columns company ID, company name, agreement name and quantity, exported as CSV;
 - or the agreement additions of each agreement, exported from the list view, for a small number of
   clients.
@@ -75,7 +75,7 @@ empowsec-msp usage export --month 2026-11 --mapping mapping.yaml --out usage-202
 
 Ways to apply it:
 
-- **Agreement additions**: set the quantity of the EmpowSec addition on each agreement to `quantity`
+- **Agreement additions**: set the quantity of the empowsec addition on each agreement to `quantity`
   before the agreement invoices are generated. With few clients this is quick to do by hand from the
   CSV; with many, use whatever import or automation your PSA administrator already uses for
   agreement additions.
